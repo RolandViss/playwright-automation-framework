@@ -95,7 +95,7 @@ The initial automated test suite should verify that:
 - The user is not authenticated.
 - A clear validation or authentication error is displayed.
 
-**Automation status:** Planned
+**Automation status:** In progress
 
 ---
 
