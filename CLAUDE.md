@@ -6,9 +6,7 @@ This file provides guidance to Claude Code (https://claude.ai/code) when working
 
 # Project
 
-This repository contains a Playwright + TypeScript automation framework that is developed incrementally.
-
-The framework should remain clean, maintainable, and suitable as a professional Senior QA Automation portfolio.
+This repository contains a Playwright + TypeScript automation framework, built incrementally as a professional Senior QA Automation portfolio project — production-quality practices matter as much as passing tests.
 
 Consult `ROADMAP.md` before assuming a planned component already exists.
 
@@ -18,8 +16,7 @@ Consult `ROADMAP.md` before assuming a planned component already exists.
 
 - **Base URL:** `https://practicesoftwaretesting.com` (configured in `playwright.config.ts`)
 - `playwright.config.ts` and `docs/UI_AUTOMATION_TEST_PLAN.md` are the source of truth for the application under test.
-- The complete UI automation roadmap is documented in:
-  - `docs/UI_AUTOMATION_TEST_PLAN.md`
+- The complete UI automation roadmap is documented in `docs/UI_AUTOMATION_TEST_PLAN.md`.
 
 ---
 
@@ -56,123 +53,31 @@ There are currently no lint, build, or typecheck scripts configured in `package.
 - Trace configuration
 - Reporter configuration
 
-The planned project structure is documented in:
+The planned project structure is documented in `docs/architecture/folder-structure.md`. Some planned directories may not exist yet.
 
-- `docs/architecture/folder-structure.md`
-
-Some planned directories may not exist yet.
-
-Do not introduce:
-
-- Page Objects
-- Fixtures
-- Utilities
-- Helper layers
-- Test data abstractions
-
-until they provide clear value for the current implementation.
-
-When introducing a new architectural pattern, prefer the simplest solution that satisfies the current requirements rather than designing for hypothetical future needs.
+Do not introduce Page Objects, fixtures, utilities, helper layers, or test data abstractions until they provide clear value for the current implementation.
 
 ---
 
-# Project Conventions
+# Conventions
 
-Follow the conventions documented in:
-
-- `docs/UI_AUTOMATION_TEST_PLAN.md`
-- `docs/git/git-workflow.md`
-- `docs/architecture/folder-structure.md`
-
-General rules:
-
-- Tests must be independent.
-- Tests must be repeatable.
-- Use stable user-facing Playwright locators.
-- Do not use hard-coded waits.
-- Test names should describe expected user behaviour.
-- Generated reports, screenshots, videos and traces must never be committed.
-- One Git commit should represent one logical change.
-- During development, validate changes against Chromium first.
-- Enable Firefox and WebKit only after Chromium scenarios are stable.
-
----
-
-# Working Style
-
-Treat this repository as a public Senior QA Automation portfolio.
-
-Assume another experienced QA Automation Engineer will review:
-
-- Architecture
-- Code quality
-- Playwright best practices
-- Git history
-- Documentation
-
-Prefer production-quality solutions over quick fixes.
-
-Work from the existing repository.
-
-Improve it incrementally.
-
-Do not rebuild or significantly restructure the framework unless explicitly requested.
-
-Follow the implementation order defined in:
-
-- `ROADMAP.md`
-- `docs/UI_AUTOMATION_TEST_PLAN.md`
-
-When multiple valid solutions exist, prefer the approach most commonly used in professional Playwright projects.
-
-Before making any significant or non-backward-compatible architectural change:
-
-- Explain the reasoning.
-- Describe the trade-offs.
-- Wait for approval before implementing.
-
-If you believe the current design can be improved:
-
-- Recommend the improvement.
-- Explain why.
-- Describe the trade-offs.
-- Do not silently replace the existing architecture.
+- Testing conventions (independence, locators, waits, naming): `docs/UI_AUTOMATION_TEST_PLAN.md` §5–6.
+- Git conventions (commit granularity, messages): `docs/git/git-workflow.md`.
 
 ---
 
 # Implementation Workflow
 
-For every implementation:
-
-1. Review the existing implementation.
-2. Implement the next logical increment.
-3. Validate using:
-
-```bash
-npx playwright test --project=chromium
-```
-
-4. Fix any issues introduced by your changes.
-5. Update documentation when the architecture or workflow changes.
-6. Summarize:
-   - Files modified
-   - Tests executed
-   - Results
-   - Important design decisions
-   - Recommended next step
+See `docs/standards/implementation-workflow.md` for the per-task loop.
 
 ---
 
-# Primary Goal
+# Working Style
 
-The goal is **not** simply to create a working Playwright project.
-
-The goal is to build a framework that:
-
-- Follows Playwright best practices.
-- Demonstrates Senior QA Automation engineering practices.
-- Remains simple, maintainable, and easy to understand.
-- Grows incrementally as new scenarios are automated.
-- Serves as a professional GitHub portfolio project.
-
-The repository should look like something that could realistically exist in a production engineering team.
+1. **Incremental scope** — work one increment at a time; don't rebuild or restructure the framework; follow `ROADMAP.md`/test-plan ordering.
+2. **Prefer well-established, maintainable approaches** — when multiple valid solutions exist, default to the approach most commonly used in professional Playwright projects, unless there is a clear benefit to doing otherwise.
+3. **Stop-and-approve gate** — before (a) any significant or non-backward-compatible change, or (b) any first-of-a-kind implementation (first Page Object, first Fixture, first API client, first Helper, first CI workflow, etc.): explain the proposed approach, discuss alternatives and trade-offs, and wait for approval before implementing. Routine, pattern-following work skips this.
+4. **Present alternatives, don't substitute** — if a different approach beats what was requested, show requested vs. recommended vs. trade-offs and let the user choose.
+5. **`ROADMAP.md` boundary** — may recommend additions when spotting missing work; never restructure, reorder, or reprioritize without approval.
+6. **No speculative tooling** — propose a new Skill or document only after a real, repeated need is observed (problem observed / why a Skill or doc helps / trade-offs / now-or-wait); never create automatically.
+7. **Ambiguous scope → ask, don't guess** — unclear acceptance criteria get clarified before implementation starts.
