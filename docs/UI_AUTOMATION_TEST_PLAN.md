@@ -66,7 +66,7 @@ The initial automated test suite should verify that:
 - The sign-in page opens.
 - The login form is visible.
 
-**Automation status:** Planned
+**Automation status:** In progress
 
 ---
 
