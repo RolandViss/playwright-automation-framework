@@ -10,6 +10,7 @@ Standing reference of commands and concepts encountered in this project. Each en
 
 - Prefer user-facing locators (`getByRole`, `getByText`) over CSS/XPath — resistant to markup changes.
 - `page.pause()` and unconditional `page.screenshot()` calls are debugging aids, not committed-test code — `page.pause()` hangs headless/CI runs.
+- VS Code F5 debugging (breakpoints, not Inspector): launch config's `program` must be `node_modules/@playwright/test/cli.js`, not `node_modules/.bin/playwright` (a `.cmd` shim on Windows — not directly runnable by the Node debugger). Use `${relativeFile}` as an arg to debug whichever test file is currently open.
 
 ## Claude Code Concepts
 

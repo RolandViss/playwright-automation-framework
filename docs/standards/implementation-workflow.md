@@ -11,7 +11,7 @@ A consistent process for implementing each change, so every increment is reviewe
 3. Validate and fix, using:
 
    ```bash
-   npx playwright test --project=chromium
+   npm run test:chrome
    ```
 
 4. Update documentation only if this change altered architecture or workflow.
