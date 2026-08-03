@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { HomePage } from '../pages/HomePage';
 
 test('Open home page', async ({ page }) => {
-  await page.goto('/');
-  //await page.screenshot({ path: 'homepage.png' });
+  const homePage = new HomePage(page);
+
+  await homePage.goto();
+
   await expect(page).toHaveTitle(/Practice Software Testing/);
-  await expect(page.getByText('Sign in')).toBeVisible();
-  //await page.pause();
+  await expect(homePage.signInLink).toBeVisible();
 });

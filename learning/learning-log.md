@@ -21,3 +21,25 @@ Chronological record of what was learned in this project, one entry per complete
 - Not yet confirmed: none of this was actually verified end-to-end — the task was interrupted before `.vscode/launch.json` was created, so nothing here has been run or tested. This entry reflects reasoning discussed, not a working result.
 
 **Suggested next topic:** finish the `.vscode/launch.json` setup before starting anything new — it's mid-flight, and picking up a fresh scenario (e.g. UI-004) ahead of it would leave this thread hanging. Once it's created and verified, UI-004 (search for a product) is next per the test plan.
+
+## 2026-08-03 — UI-004 (search for a product): general assertions and a real race condition
+
+- Learned: asserting "at least one match visible" + "one specific unrelated item absent" is weaker evidence than the scenario's actual (plural/general) expected result. Closing that gap meant asserting a property over the *whole* result set (count > 0, every result contains the search term) instead of two single-instance spot-checks.
+- Learned: a test can pass reliably standalone and still hide a real race condition under parallel execution — this one only surfaced once, under `npm run test:chrome`'s parallel workers, because the results grid could briefly still show the previous unfiltered list after the "Searched for" heading had already updated.
+- Learned: `expect(async () => {...}).toPass()` retries an entire assertion block until it passes — useful specifically when there's no independent "ready" signal (no verified loading spinner, no safe count-based marker) to wait on beforehand, because the retried condition is the actual correctness condition, not a proxy for it.
+- Confirmed by decision-making: explicitly declined to add a `page.waitForResponse(...)` network-wait optimization for this — no demonstrated need, and it would couple the UI test to an implementation detail (the existence/shape of a specific network call) rather than user-visible behavior.
+- Not yet confirmed: whether the trade-off of `toPass()` (slower failure detection on a genuine regression, since it retries the full timeout before failing) was fully internalized versus just approved in the moment — worth a `/learning-log review` pass later.
+
+**Suggested next topic:** UI-005 (open product details) — direct continuation of UI-004, since a search result now provides a product to open next, per the test plan's ordering. Separately: the `.vscode/launch.json` thread from the prior entry is still genuinely unresolved — nothing since has confirmed whether it was abandoned or is still intended, so it isn't being folded into either "done" or "next" here.
+
+## 2026-08-03 — First Page Object Model refactor
+
+- Learned: the deciding evidence for whether a page object is justified isn't "the target folder structure mentions it" — it's an actual repeated locator across files, or a real distinct URL/DOM boundary. `Sign in` was written 3 times across 2 files before this refactor; that's what justified `HomePage`, not the docs.
+- Learned: search results rendering on the same URL (`/`) rather than navigating away meant a separate `SearchPage` would have modeled a page boundary that doesn't exist in the app — confirmed by checking actual navigation behavior, not assumed.
+- Confirmed by decision-making: pushed back on `HomePage.clickSignIn()` returning a `LoginPage` instance (a common POM chaining pattern) in favor of explicit `new LoginPage(page)` construction in each test — trading a little repetition for visible object lifecycle and no coupling between page objects.
+- Confirmed by decision-making: standard POM split applied deliberately — locators and interactions in page objects, `expect(...)` assertions stay in tests, including the `toPass()` retry logic, which stayed test-side rather than being generalized into the page object without a second use case to justify it.
+- Not yet confirmed: whether the reasoning for *not* building `BasePage`, fixtures, or a test-data layer here would be re-derived independently, or whether it was absorbed from this session's discussion — worth a `/learning-log review` check later.
+
+**`ROADMAP.md` note:** `Add BasePage` remains unchecked deliberately, not as an open gap — it was considered and explicitly rejected for now (no shared behavior between the two page objects yet to justify it).
+
+**Suggested next topic:** UI-005 (open product details) — now genuinely next, since the POM structure this scenario will extend (`HomePage` gaining an `openProduct()`-style action) is in place. The `.vscode/launch.json` thread remains unresolved for a third entry running — flagging that pattern itself, not just the thread.
