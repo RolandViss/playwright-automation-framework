@@ -11,11 +11,11 @@
 ## UI Testing
 
 - [ ] Add BasePage
-- [ ] Add HomePage
-- [ ] Add LoginPage
-- [ ] Add first UI test
-- [ ] Add Page Object Model pattern
-- [ ] Add reusable locators and actions
+- [x] Add HomePage
+- [x] Add LoginPage
+- [x] Add first UI test
+- [x] Add Page Object Model pattern
+- [x] Add reusable locators and actions
 
 ## API Testing
 

@@ -118,7 +118,7 @@ The initial automated test suite should verify that:
 - Matching products are displayed.
 - Unrelated products are not displayed.
 
-**Automation status:** Planned
+**Automation status:** Completed
 
 ---
 

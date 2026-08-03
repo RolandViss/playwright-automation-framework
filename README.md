@@ -4,16 +4,8 @@ Professional Playwright + TypeScript automation framework for UI and API testing
 
 ## Application Under Test
 
-UI practice site:
-
 ```text
-https://automationexercise.com/
-```
-
-API documentation:
-
-```text
-https://automationexercise.com/api_list
+https://practicesoftwaretesting.com
 ```
 
 ## Planned Features

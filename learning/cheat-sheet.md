@@ -4,13 +4,18 @@ Standing reference of commands and concepts encountered in this project. Each en
 
 ## Commands
 
-- `npx playwright test --project=chromium` — run tests against Chromium only (this project's default validation command).
+- `npm run test:chrome` — run tests against Chromium only (this project's default validation command; corrected from the earlier `npx playwright test --project=chromium`, which stopped being canonical once the npm scripts were added).
 
 ## Playwright Concepts
 
 - Prefer user-facing locators (`getByRole`, `getByText`) over CSS/XPath — resistant to markup changes.
 - `page.pause()` and unconditional `page.screenshot()` calls are debugging aids, not committed-test code — `page.pause()` hangs headless/CI runs.
 - VS Code F5 debugging (breakpoints, not Inspector): launch config's `program` must be `node_modules/@playwright/test/cli.js`, not `node_modules/.bin/playwright` (a `.cmd` shim on Windows — not directly runnable by the Node debugger). Use `${relativeFile}` as an arg to debug whichever test file is currently open.
+- Assert result-set properties (e.g. count > 0, every item matches a condition), not single-instance spot-checks, when a scenario's expected result is plural/general — a lone positive + lone negative check can pass while missing the actual requirement.
+- `expect(async () => { ... }).toPass()` — retries an entire assertion block until it passes; use when there's no independent "ready" signal to wait on and the retried condition is itself the correctness check, not a proxy for it.
+- Page Object Model: justify a new page object with *evidence* — a locator repeated across files, or a real distinct URL/DOM boundary — not just because a "target structure" doc mentions it.
+- Standard POM split: page objects own locators and interactions (actions); tests own `expect(...)` assertions. Keeps page objects reusable across differently-asserting tests.
+- Prefer explicit page-object construction in each test (`new LoginPage(page)`) over one page object returning another from a navigation method — keeps object lifecycle visible at the call site and avoids coupling page objects to each other.
 
 ## Claude Code Concepts
 
