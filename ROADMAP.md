@@ -5,12 +5,11 @@
 - [x] Create Playwright TypeScript project
 - [x] Run generated Playwright test
 - [x] Push project to GitHub
-- [ ] Create professional folder structure
-- [ ] Add project documentation
+- [x] Create professional folder structure
+- [x] Add project documentation
 
 ## UI Testing
 
-- [ ] Add BasePage
 - [x] Add HomePage
 - [x] Add LoginPage
 - [x] Add first UI test

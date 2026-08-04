@@ -142,7 +142,7 @@ The initial automated test suite should verify that:
 - The product price is visible.
 - The product description is visible.
 
-**Automation status:** Planned
+**Automation status:** Completed
 
 ---
 

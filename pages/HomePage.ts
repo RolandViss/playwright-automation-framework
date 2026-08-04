@@ -39,4 +39,19 @@ export class HomePage {
   async getSearchResultNames() {
     return this.page.locator('[data-test="product-name"]').allTextContents();
   }
+
+  // data-test used intentionally: product names render as <h5> among unrelated
+  // sidebar headings, so there's no role/label to select by. Returns the clicked
+  // name so callers can assert against it without hardcoding a catalog entry.
+  async openFirstProduct(): Promise<string> {
+    const firstProduct = this.page.locator('[data-test="product-name"]').first();
+    const name = (await firstProduct.textContent())?.trim();
+
+    if (!name) {
+      throw new Error('Could not read a product name from the first product on the page.');
+    }
+
+    await firstProduct.click();
+    return name;
+  }
 }

@@ -27,6 +27,8 @@ Review Playwright test code without modifying it.
 - Unnecessary abstractions — Page Objects/fixtures/utils introduced without clear current need
 - Readability
 
+See `docs/standards/playwright-style-guide.md` for the locator and Page Object conventions this checklist evaluates against.
+
 ## Output format
 
 Report back in exactly this structure:

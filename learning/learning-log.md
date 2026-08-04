@@ -43,3 +43,23 @@ Chronological record of what was learned in this project, one entry per complete
 **`ROADMAP.md` note:** `Add BasePage` remains unchecked deliberately, not as an open gap — it was considered and explicitly rejected for now (no shared behavior between the two page objects yet to justify it).
 
 **Suggested next topic:** UI-005 (open product details) — now genuinely next, since the POM structure this scenario will extend (`HomePage` gaining an `openProduct()`-style action) is in place. The `.vscode/launch.json` thread remains unresolved for a third entry running — flagging that pattern itself, not just the thread.
+
+## 2026-08-03 — UI-005 (open product details): extending an approved pattern, and where assertions vs. errors belong
+
+- Learned: the stop-and-approve gate for "first-of-a-kind" abstractions is about new *categories* of abstraction, not new *instances* within an already-approved one — creating `ProductPage` (a third Page Object) didn't need a fresh pause, because it met the same evidence bar (real URL, real DOM) already approved for `HomePage`/`LoginPage`. Applying an approved pattern to new qualifying evidence is routine work, not a new decision.
+- Learned: capturing the *actual* value acted on (the clicked product's name) and asserting the next page reflects that same value is a stronger check than asserting a fixed/hardcoded value — it verifies the right thing happened, not just that something plausible-looking did.
+- Confirmed by decision-making: when self-review flagged a silent `?? ''` fallback masking failed extraction, the fix was to `throw` a clear `Error` inside the page object rather than add an `expect()` there — page objects can still guard their own invariants without taking on the test's job of assertions. A sharper distinction than "page objects never check anything."
+- Not yet confirmed: whether the "first-of-a-kind gate = new abstraction category, not new instance" reasoning would be re-derived independently for a *different* kind of abstraction (e.g. the first Fixture, when that day comes) — worth testing then, not now.
+
+**Unexpected repository state noticed (not modified):** `ROADMAP.md`'s `Add BasePage` line has been removed entirely from the UI Testing section — not unchecked, gone. Flagging per the report-without-touching rule.
+
+**Suggested next topic:** this is a genuine fork worth naming explicitly rather than defaulting to the next scenario. `ROADMAP.md`'s Foundation section is now fully checked — the condition you said would trigger a two-day pause to focus on TypeScript. If that's still the plan, this is the natural point to start it. If framework work continues instead, UI-006 (add a product to the cart) is next, since it directly requires the product-details page this session just built.
+
+## 2026-08-03 — Codifying a judgment call into `/playwright-implement`, and a re-review of the UI-005 fix
+
+- Learned: a second review pass on the same code can surface a new, honest finding even when nothing regressed — fixing the "comment isn't self-contained" nit on `openFirstProduct()` (previous entry) introduced a small duplication: the same `data-test` rationale is now written twice, in different wording, a few lines apart in `HomePage.ts`. Not a bug, but a real trade-off worth naming rather than treating the earlier fix as unambiguously complete.
+- Confirmed by decision-making: rather than re-deriving "a new page object meeting the established evidence bar doesn't need a fresh approval pause" by hand each time, that reasoning got written directly into `/playwright-implement`'s workflow (step 4) and Rules — turning a one-off judgment call from the `ProductPage` decision into a durable, reusable rule the Skill applies automatically going forward.
+- Confirmed by decision-making: explicitly declined to add API-only guidance to the same Skill update, since no API tests or conventions exist yet — "evolve the Skill when the repository evolves, not in anticipation."
+- Learned: "when extending an existing page object, preserve its established style, naming, and responsibility" was added as an explicit Rule — something already being done in practice, now stated so it doesn't have to be re-noticed each time.
+
+**Suggested next topic:** the fork from the previous entry is still open and unresolved by this segment — TypeScript-focused pause (Foundation is complete, the stated trigger condition) vs. UI-006 (add a product to the cart, the next framework scenario). This is the second entry running without an answer to that fork; not resolving it here either, just carrying it forward explicitly rather than defaulting to one side.

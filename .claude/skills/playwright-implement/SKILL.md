@@ -22,9 +22,12 @@ Implement one Playwright test scenario from `docs/UI_AUTOMATION_TEST_PLAN.md`, f
 ## Workflow
 
 1. Read `CLAUDE.md`, `ROADMAP.md`, and `docs/UI_AUTOMATION_TEST_PLAN.md` to confirm the scenario's preconditions, steps, and expected result, and the current state of the framework.
-2. Inspect existing tests relevant to this scenario (same page, same feature, similar interactions) before changing anything, to match established locator style, naming, and file organization.
-3. Implement one complete logical increment for this scenario only — no unrelated changes.
-4. Abstraction check: if this scenario can only be implemented reasonably by introducing a first-of-a-kind pattern (first Page Object, first Fixture, first API client, first Helper, etc.), stop before writing it. Explain the proposed approach, alternatives, and trade-offs, and wait for approval — per `CLAUDE.md`'s stop-and-approve gate. Do not implement the abstraction without that approval.
+2. Inspect existing tests and page objects relevant to this scenario (same page, same feature, similar interactions) before changing anything, to match established locator style, naming, and file organization — see `docs/standards/playwright-style-guide.md` for the canonical conventions.
+3. Implement one complete logical increment for this scenario only — no unrelated changes. Reuse existing page-object locators and actions where appropriate instead of duplicating them in tests. Keep scenario assertions in test files, not in page objects.
+4. Page object check:
+   - If the interaction belongs to a page that already has a page object, extend that page object rather than creating a new one or inlining it in the test.
+   - If it doesn't, only create a new page object when it meets the bar already established in this repo — a real, distinct URL/DOM boundary or a clearly demonstrated responsibility, not convenience or the planned folder structure alone.
+   - Stop and ask for approval — per `CLAUDE.md`'s stop-and-approve gate — before introducing any first-of-a-kind abstraction category outside the established Page Object Model (first Fixture, first API client, first Helper, etc.), or a page object whose justification is unclear. A new page object that clearly meets the established bar is routine, pattern-following work and does not require pausing.
 5. Run:
 
    ```bash
@@ -51,4 +54,5 @@ Finish with exactly this structure:
 - Manual invocation only.
 - One scenario per invocation — do not chain to the next one automatically.
 - Never commit or push.
-- Never introduce a first-of-a-kind abstraction without explicit approval first.
+- Never introduce a first-of-a-kind abstraction category, or a page object without clear justification, without explicit approval first.
+- When extending an existing page object, preserve its established style, naming, and responsibility rather than introducing a different pattern within the same class.

@@ -16,6 +16,9 @@ Standing reference of commands and concepts encountered in this project. Each en
 - Page Object Model: justify a new page object with *evidence* — a locator repeated across files, or a real distinct URL/DOM boundary — not just because a "target structure" doc mentions it.
 - Standard POM split: page objects own locators and interactions (actions); tests own `expect(...)` assertions. Keeps page objects reusable across differently-asserting tests.
 - Prefer explicit page-object construction in each test (`new LoginPage(page)`) over one page object returning another from a navigation method — keeps object lifecycle visible at the call site and avoids coupling page objects to each other.
+- The "first-of-a-kind, stop and approve" rule applies to new *categories* of abstraction (first Page Object, first Fixture, ...), not new instances within an already-approved category — a third Page Object meeting the same justification bar as the first two is routine work.
+- Page objects can `throw` a plain `Error` to guard their own invariants (e.g. failed data extraction) without adding `expect()` assertions — that keeps assertions in tests while still failing loudly and clearly where the real problem occurred, instead of silently returning a bad value (`?? ''`) that fails confusingly somewhere else.
+- Fixing one code-quality issue can introduce a smaller one (e.g. making a comment self-contained can duplicate rationale that already existed elsewhere) — acceptable to leave until a third consumer justifies extracting a shared definition, not something to chase immediately.
 
 ## Claude Code Concepts
 
@@ -23,3 +26,4 @@ Standing reference of commands and concepts encountered in this project. Each en
 - `disable-model-invocation: true` — makes a skill manual-only; Claude can never auto-trigger it.
 - `disallowed-tools` — structurally removes tool access while a skill runs (stronger than an instruction alone).
 - `allowed-tools` — pre-approves tools for a skill's turn; does not itself restrict beyond what's listed.
+- When a judgment call gets reused (e.g. "a new instance of an already-approved pattern doesn't need a fresh approval pause"), codify it directly into the relevant Skill's workflow/rules instead of relying on it being re-explained each time.
