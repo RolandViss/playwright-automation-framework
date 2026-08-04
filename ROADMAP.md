@@ -18,7 +18,7 @@
 
 ## API Testing
 
-- [ ] Add first API test
+- [x] Add first API test
 - [ ] Add API client/helper
 - [ ] Add GET tests
 - [ ] Add POST tests

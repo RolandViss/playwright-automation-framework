@@ -11,7 +11,7 @@ The examples below illustrate principles, not templates. Match the reasoning —
 ## Test naming and file structure
 
 - One `test()` per scenario, named to describe the expected user behavior, not the mechanics — e.g. `'Login fails with invalid credentials'`, not `'test login'`.
-- One spec file per page or feature area, not per scenario — see `tests/sign-in.spec.ts`, which holds two related scenarios in one file.
+- One spec file per page or feature area, not per scenario — see `tests/ui/sign-in.spec.ts`, which holds two related scenarios in one file.
 - Each test is self-contained: constructs its own page objects and starts from an explicit entry point (e.g. `homePage.goto()`), with no shared state or ordering dependency between tests.
 
 ## Page Object structure

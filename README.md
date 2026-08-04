@@ -34,7 +34,9 @@ docs/setup/github-setup.md
 docs/git/git-workflow.md
 docs/architecture/folder-structure.md
 docs/UI_AUTOMATION_TEST_PLAN.md
+docs/API_AUTOMATION_TEST_PLAN.md
 docs/standards/implementation-workflow.md
+docs/standards/playwright-style-guide.md
 ```
 
 ## Daily Learning Workflow
@@ -45,6 +47,8 @@ docs/standards/implementation-workflow.md
 4. Run `/playwright-review` to review the implementation.
 5. Commit and push the changes.
 6. Run `/learning-log` to update the journal, cheat sheet, and roadmap progress.
+
+For API scenarios, use `/api-implement` and `/api-review` in place of steps 2 and 4, and validate with `npm run test:api`.
 
 ## Learning Review
 
