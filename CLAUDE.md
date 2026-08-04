@@ -14,9 +14,15 @@ Consult `ROADMAP.md` before implementing a planned component or assuming it alre
 
 # Application Under Test
 
+**UI**
+
 - **Base URL:** `https://practicesoftwaretesting.com` (configured in `playwright.config.ts`)
-- `playwright.config.ts` and `docs/UI_AUTOMATION_TEST_PLAN.md` are the source of truth for the application under test.
-- The UI automation scenarios and implementation roadmap are documented in `docs/UI_AUTOMATION_TEST_PLAN.md`.
+- `playwright.config.ts` and `docs/UI_AUTOMATION_TEST_PLAN.md` are the source of truth for the UI application under test.
+
+**API**
+
+- **Base URL:** `https://api.practicesoftwaretesting.com` (configured in `playwright.config.ts`'s `api` project)
+- `docs/API_AUTOMATION_TEST_PLAN.md` is the source of truth for the API application under test.
 
 ---
 
@@ -30,7 +36,7 @@ npm test
 npm run test:chrome
 
 # Run a single test file
-npm run test:file -- tests/home.spec.ts
+npm run test:file -- tests/ui/home.spec.ts
 
 # Run a single test by name
 npm run test:file -- -g "Open home page"
@@ -40,6 +46,9 @@ npm run test:headed
 
 # Debug a test
 npm run test:debug
+
+# Run API tests
+npm run test:api
 
 # Open HTML report
 npm run test:report
@@ -59,7 +68,7 @@ There are currently no lint, build, or typecheck scripts configured in `package.
 - Trace configuration
 - Reporter configuration
 
-The planned project structure is documented in `docs/architecture/folder-structure.md`. Some planned directories may not exist yet.
+The current project structure is documented in `docs/architecture/folder-structure.md`, including which planned folders (e.g. `fixtures/`, `utils/`, `test-data/`) don't exist yet and why.
 
 Do not introduce Page Objects, fixtures, utilities, helper layers, or test data abstractions until they provide clear value for the current implementation.
 
@@ -67,7 +76,8 @@ Do not introduce Page Objects, fixtures, utilities, helper layers, or test data 
 
 # Conventions
 
-- Testing conventions (independence, locators, waits, naming): `docs/UI_AUTOMATION_TEST_PLAN.md` §5–6.
+- UI testing conventions (independence, locators, waits, naming): `docs/UI_AUTOMATION_TEST_PLAN.md` §5–6 and `docs/standards/playwright-style-guide.md`.
+- API testing conventions: `docs/API_AUTOMATION_TEST_PLAN.md` §4, evaluated against `.claude/skills/api-review/SKILL.md`'s checklist.
 - Git conventions (commit granularity, messages): `docs/git/git-workflow.md`.
 
 ---

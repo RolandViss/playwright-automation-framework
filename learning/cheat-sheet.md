@@ -19,6 +19,9 @@ Standing reference of commands and concepts encountered in this project. Each en
 - The "first-of-a-kind, stop and approve" rule applies to new *categories* of abstraction (first Page Object, first Fixture, ...), not new instances within an already-approved category — a third Page Object meeting the same justification bar as the first two is routine work.
 - Page objects can `throw` a plain `Error` to guard their own invariants (e.g. failed data extraction) without adding `expect()` assertions — that keeps assertions in tests while still failing loudly and clearly where the real problem occurred, instead of silently returning a bad value (`?? ''`) that fails confusingly somewhere else.
 - Fixing one code-quality issue can introduce a smaller one (e.g. making a comment self-contained can duplicate rationale that already existed elsewhere) — acceptable to leave until a third consumer justifies extracting a shared definition, not something to chase immediately.
+- Isolate test suites needing different hosts/behavior (e.g. UI vs. API) via per-project `testDir` **and** per-project `baseURL` in `playwright.config.ts` — a shared top-level `baseURL` risks a project silently inheriting the wrong host.
+- Playwright's `request` fixture calls endpoints directly (`request.get('/path')`) with no browser launch — used for API-only tests.
+- Verify a real response body before writing assertions about its shape, same "don't assume, confirm" principle already applied to UI locators — e.g. a paginated `{data, total, ...}` envelope instead of a raw array.
 
 ## Claude Code Concepts
 
@@ -27,3 +30,4 @@ Standing reference of commands and concepts encountered in this project. Each en
 - `disallowed-tools` — structurally removes tool access while a skill runs (stronger than an instruction alone).
 - `allowed-tools` — pre-approves tools for a skill's turn; does not itself restrict beyond what's listed.
 - When a judgment call gets reused (e.g. "a new instance of an already-approved pattern doesn't need a fresh approval pause"), codify it directly into the relevant Skill's workflow/rules instead of relying on it being re-explained each time.
+- A documentation fix "shown as a diff" isn't the same as "applied" — re-verify actual file content before assuming an earlier-discussed fix landed, rather than trusting a prior approval was carried out.

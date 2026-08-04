@@ -195,7 +195,6 @@ Future coverage may include:
 - product filtering and sorting;
 - cart updates and removal;
 - checkout;
-- API testing;
 - combined API and UI workflows;
 - CI execution;
 - reporting and test data management.
