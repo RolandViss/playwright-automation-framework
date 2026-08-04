@@ -33,6 +33,8 @@ docs/setup/project-setup.md
 docs/setup/github-setup.md
 docs/git/git-workflow.md
 docs/architecture/folder-structure.md
+docs/UI_AUTOMATION_TEST_PLAN.md
+docs/standards/implementation-workflow.md
 ```
 
 ## Daily Learning Workflow

@@ -2,24 +2,22 @@
 
 ## Goal
 
-Create a clean framework structure that can support UI tests, API tests, page objects, fixtures, utilities, and test data.
+Document the current folder structure of this framework, and the principle used to decide when a new folder gets added.
 
-## Target Structure
+## Current Repository Structure
 
 ```text
 playwright-automation-framework/
 │
 ├── docs/
-│
 ├── tests/
-│   ├── ui/
-│   └── api/
-│
 ├── pages/
-├── fixtures/
-├── utils/
-├── test-data/
+├── learning/
+├── .claude/
+│   └── skills/
 │
+├── CLAUDE.md
+├── ROADMAP.md
 ├── package.json
 ├── package-lock.json
 ├── playwright.config.ts
@@ -27,81 +25,48 @@ playwright-automation-framework/
 └── README.md
 ```
 
-## Create Folders on Windows
-
-```bash
-mkdir tests\ui tests\api pages fixtures utils test-data docs
-```
-
 ## Folder Purpose
 
-### `tests/ui`
+### `tests`
 
-Stores UI test specifications.
+Stores test specifications.
 
-Example:
-
-```text
-login.spec.ts
-products.spec.ts
-cart.spec.ts
-```
-
-### `tests/api`
-
-Stores API test specifications.
-
-Example:
+Current files:
 
 ```text
-products-api.spec.ts
-users-api.spec.ts
+home.spec.ts
+sign-in.spec.ts
+search.spec.ts
 ```
 
 ### `pages`
 
 Stores Page Object classes.
 
-Example:
+Current files:
 
 ```text
-BasePage.ts
+HomePage.ts
 LoginPage.ts
-ProductsPage.ts
-```
-
-### `fixtures`
-
-Stores custom Playwright fixtures.
-
-Fixtures help reuse setup logic, such as logged-in sessions or prepared test data.
-
-### `utils`
-
-Stores helper functions.
-
-Example:
-
-```text
-config reader
-random data generator
-API helpers
-```
-
-### `test-data`
-
-Stores test data separately from test code.
-
-Example:
-
-```text
-users.json
-products.json
 ```
 
 ### `docs`
 
-Stores project documentation and learning notes.
+Stores project documentation.
+
+### `learning`
+
+Stores the personal learning journal and cheat sheet, maintained by the `/learning-log` Skill.
+
+### `.claude/skills`
+
+Stores project Skills — reusable, manually-invoked commands (e.g. `/playwright-review`, `/playwright-implement`, `/learning-log`).
+
+## Adding New Folders
+
+Folders such as `fixtures/`, `utils/`, `test-data/`, or a `tests/ui` + `tests/api` split are not part of the current structure. Add them only when a real use case justifies them — not in anticipation of future needs.
+
+See `ROADMAP.md` for planned future work.
 
 ## Best Practice
 
