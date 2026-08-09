@@ -29,6 +29,9 @@ Review API test code without modifying it. This is the API counterpart to `/play
 - Response-content assertions — meaningful, not redundant
 - Independence and repeatability — no shared state, no execution-order dependency, safe to re-run
 - No brittle exact counts or unstable catalog values in assertions
+- No frozen/hardcoded expected-response JSON fixtures
+- Schema validation (`.parse()`) covers shape/contract; business-logic assertions stay separate, not mixed into or duplicated by the schema
+- Schema constraints match the documented OpenAPI contract, not invented business assumptions
 - No hardcoded secrets (API keys, tokens, credentials) in test code
 - No unnecessary API client/helper abstractions introduced without clear current need
 - Naming — test names describe expected behavior
