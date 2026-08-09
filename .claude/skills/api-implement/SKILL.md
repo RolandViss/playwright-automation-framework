@@ -21,10 +21,12 @@ Implement one API test scenario from `docs/API_AUTOMATION_TEST_PLAN.md`, using P
 
 ## Workflow
 
-1. Read `CLAUDE.md`, `ROADMAP.md`, `docs/API_AUTOMATION_TEST_PLAN.md`, and `docs/standards/implementation-workflow.md` to confirm the scenario's expected behavior and the current state of the framework.
-2. Inspect existing API tests, if any, before changing anything, to match established request and assertion style.
+1. Read `CLAUDE.md`, `ROADMAP.md`, `docs/API_AUTOMATION_TEST_PLAN.md`, and `docs/standards/implementation-workflow.md` to confirm the scenario's expected behavior and the current state of the framework. Check the API's OpenAPI/Swagger documentation (`/docs` on the API host, when available) as the contract source of truth, and verify live behavior wherever the documented contract is ambiguous or silent.
+2. Inspect existing API tests and existing Zod schemas in `tests/api/`, if any, before changing anything, to match established request, assertion, and schema style.
 3. Implement one complete API scenario only — no unrelated changes. Use Playwright's built-in `request` fixture directly.
 4. Abstraction check: do not introduce an API client, custom fixture, authentication abstraction, schema library, helper, or test-data layer without explicit approval — per `CLAUDE.md`'s stop-and-approve gate. If the scenario seems to need one, stop, explain the proposed approach and trade-offs, and wait for approval before writing it.
+   - Zod is now the established schema tool in this repo. Reusing or extending an existing Zod schema for a new scenario is routine work — the same category-vs-instance distinction already applied to Page Objects. Introducing a *different* validation approach or library still needs approval.
+   - If the OpenAPI contract and live API behavior disagree, report the discrepancy explicitly in the implementation report — never resolve it silently in either direction.
 5. Determine the API test command:
    - Inspect `package.json` for an existing API-specific script.
    - If none exists, propose two things: the exact direct Playwright command to run, and, separately, an optional `package.json` script that would wrap it.
@@ -49,6 +51,7 @@ Finish with exactly this structure:
 - Manual invocation only.
 - One scenario per invocation — do not chain to the next one automatically.
 - Never commit or push.
-- Never introduce an API client, custom fixture, authentication abstraction, schema library, helper, or test-data layer without explicit approval first.
+- Never introduce an API client, custom fixture, authentication abstraction, a *new* schema-validation approach, helper, or test-data layer without explicit approval first. Reusing the established Zod pattern is routine, not first-of-a-kind.
+- Model schema constraints on the documented contract only — not on assumed "sensible" business values (e.g. don't add `.positive()`/`.min()` unless the contract documents that constraint). Business invariants belong in test assertions, not the schema.
 - If `docs/API_AUTOMATION_TEST_PLAN.md` doesn't exist, stop and ask rather than creating it unprompted. If no API-specific script exists in `package.json`, follow Workflow step 5: propose the direct command and optional script, then wait for approval.
 - Never modify `package.json` or run a proposed test command without explicit approval first.

@@ -22,6 +22,10 @@ Standing reference of commands and concepts encountered in this project. Each en
 - Isolate test suites needing different hosts/behavior (e.g. UI vs. API) via per-project `testDir` **and** per-project `baseURL` in `playwright.config.ts` — a shared top-level `baseURL` risks a project silently inheriting the wrong host.
 - Playwright's `request` fixture calls endpoints directly (`request.get('/path')`) with no browser launch — used for API-only tests.
 - Verify a real response body before writing assertions about its shape, same "don't assume, confirm" principle already applied to UI locators — e.g. a paginated `{data, total, ...}` envelope instead of a raw array.
+- Check for a raw OpenAPI/Swagger spec (often at `/docs`, `/swagger.json`, or `/api-docs.json` on the API host) before inferring endpoint behavior from browser network traffic — a documented contract is more reliable than inspection alone, and lets you compare docs-vs-live directly.
+- Zod schemas should encode only documented contract constraints (e.g. `.int()` when OpenAPI says `"integer"` vs plain `z.number()` for `"number"`), not assumed "sensible" business values (`.positive()`, `.min()`) unless the contract actually documents that minimum.
+- HTTP `QUERY` (and other non-standard methods) work via Playwright's `request.fetch(url, { method, data })`, not the named shorthand methods (`.get()`/`.post()`/etc.) — `data` as a plain object auto-sets `Content-Type: application/json`.
+- When checking two sets are meant to be fully disjoint (e.g. paginated results), use `array.every((x) => !other.includes(x))`, not `.some(...)` — `.some()` only proves partial difference, not full disjointness.
 
 ## Claude Code Concepts
 

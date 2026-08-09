@@ -20,9 +20,9 @@
 
 - [x] Add first API test
 - [ ] Add API client/helper
-- [ ] Add GET tests
+- [x] Add GET tests
 - [ ] Add POST tests
-- [ ] Add response validation
+- [x] Add response validation
 
 ## Framework Improvements
 

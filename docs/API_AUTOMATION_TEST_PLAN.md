@@ -54,6 +54,297 @@ The initial automated API test suite should verify that:
 
 ---
 
+## GET /products — Full Endpoint Coverage
+
+`GET /products` is the golden-reference endpoint for this suite — fully covered per its documented OpenAPI contract (`https://api.practicesoftwaretesting.com/docs`), verified against live behavior. `/products/search`, `/products/{id}`, and `POST /products` remain out of scope here (see API-002–004 and Future Scope).
+
+### API-010 — Retrieve a specific page of the product catalog
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Request the product catalog for a specific page using the `page` query parameter.
+
+**Expected result**
+
+- The request succeeds.
+- The response's `current_page` matches the requested page.
+- The returned products differ from the first page.
+
+**Automation status:** Completed
+
+---
+
+### API-011 — Sort the product catalog by price
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Request the product catalog sorted by price using the `sort` query parameter.
+
+**Expected result**
+
+- The request succeeds.
+- Returned products are ordered by price as requested.
+
+**Automation status:** Completed
+
+---
+
+### API-012 — Filter the product catalog by brand
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- A valid brand ID is discovered by the test itself (e.g. from the product catalog), not hardcoded.
+
+**Steps**
+
+1. Request the product catalog filtered by that brand ID using the `by_brand` query parameter.
+
+**Expected result**
+
+- The request succeeds.
+- Every returned product belongs to the requested brand.
+
+**Automation status:** Completed
+
+---
+
+### API-013 — Filter the product catalog by category
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- A valid category ID is discovered by the test itself, not hardcoded.
+
+**Steps**
+
+1. Request the product catalog filtered by that category ID using the `by_category` query parameter.
+
+**Expected result**
+
+- The request succeeds.
+- Every returned product belongs to the requested category.
+
+**Automation status:** Completed
+
+---
+
+### API-014 — Filter the product catalog by rental availability
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Request the product catalog filtered to rental products using the `is_rental` query parameter.
+
+**Expected result**
+
+- The request succeeds.
+- Every returned product is marked as a rental.
+
+**Automation status:** Completed
+
+---
+
+### API-015 — Filter the product catalog by price range
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Request the product catalog filtered to a price range using the `between` query parameter.
+
+**Expected result**
+
+- The request succeeds.
+- Every returned product's price falls within the requested range.
+
+**Automation status:** Completed
+
+---
+
+### API-016 — Combine a category filter with sorting
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- A valid category ID is discovered by the test itself, not hardcoded.
+
+**Steps**
+
+1. Request the product catalog filtered by that category and sorted by price, combining `by_category` and `sort`.
+
+**Expected result**
+
+- The request succeeds.
+- Every returned product belongs to the requested category, in the requested sort order.
+
+**Automation status:** Completed
+
+---
+
+### API-017 — Request an out-of-range page
+
+**Priority:** Medium
+**Type:** Negative
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Request a page number beyond the last available page.
+
+**Expected result**
+
+- The request succeeds.
+- The response contains no products for that page.
+
+**Automation status:** Completed
+
+---
+
+### API-018 — Filter by an unknown brand ID
+
+**Priority:** Medium
+**Type:** Negative
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Request the product catalog filtered by a brand ID that does not exist.
+
+**Expected result**
+
+- The request succeeds.
+- The response contains no products.
+
+**Automation status:** Completed
+
+---
+
+### API-019 — Filter by an unknown category ID
+
+**Priority:** Medium
+**Type:** Negative
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Request the product catalog filtered by a category ID that does not exist.
+
+**Expected result**
+
+- The request succeeds.
+- The response contains no products.
+
+**Automation status:** Completed
+
+---
+
+### API-020 — Reject an unsupported HTTP method on the products collection
+
+**Priority:** Medium
+**Type:** Negative
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Send a request to `/products` using a method not supported for this endpoint.
+
+**Expected result**
+
+- The request is rejected.
+- The response indicates the method is not allowed.
+
+**Automation status:** Completed
+
+---
+
+### API-021 — Retrieve the product catalog via HTTP QUERY
+
+**Priority:** Medium
+**Type:** Functional
+
+**Preconditions**
+
+- The request includes a JSON content type and body, per the documented HTTP QUERY requirement.
+
+**Steps**
+
+1. Request the product catalog using the HTTP QUERY method.
+
+**Expected result**
+
+- The request succeeds.
+- The response matches the same contract as the GET request.
+
+**Automation status:** Completed
+
+---
+
+### API-022 — Reject HTTP QUERY without the required JSON request format
+
+**Priority:** Medium
+**Type:** Negative
+
+**Preconditions**
+
+- The API is available.
+
+**Steps**
+
+1. Send an HTTP QUERY request to `/products` without a JSON content type and body.
+
+**Expected result**
+
+- The request is rejected.
+- The response indicates the request format is unsupported.
+
+**Automation status:** Completed
+
+---
+
 ### API-002 — Search products by name
 
 **Priority:** High
